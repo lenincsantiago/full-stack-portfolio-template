@@ -1684,3 +1684,30 @@ html.animacoes-pausadas .camada { position: relative; }
 .galeria-inteira { display: block; columns: 3 300px; column-gap: var(--esp-4); }
 .galeria-inteira figure { break-inside: avoid; margin-bottom: var(--esp-4); }
 .pagina-topo > .resultado { margin-top: var(--esp-4); }
+
+/* Visualizador de imagens (main.js): o próprio site desfocado ao fundo */
+.js .galeria a { display: block; cursor: zoom-in; }
+html:has(.visor[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.visor { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--texto); overflow: hidden; touch-action: pinch-zoom; user-select: none; }
+.visor::backdrop { background: rgba(16, 17, 20, .62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: visor-surge .25s ease-out; }
+.visor figure { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 100%; margin: 0; padding: 64px 88px 24px; }
+.visor img { display: block; max-width: 100%; max-height: calc(100% - 40px); min-height: 0; object-fit: contain; box-shadow: 0 18px 60px rgba(0, 0, 0, .5); }
+.visor figcaption { text-align: center; }
+.visor button { position: absolute; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--linha-forte); border-radius: 50%; background: var(--tinta); color: var(--tinta-texto); font: 1.5rem/1 var(--f-corpo); cursor: pointer; animation: visor-surge .25s ease-out .25s backwards; }
+.visor .visor-fechar { top: 16px; left: 16px; font-size: 1.2rem; }
+.visor .visor-voltar, .visor .visor-avancar { top: calc(50% - 24px); }
+.visor .visor-voltar { left: 16px; }
+.visor .visor-avancar { right: 16px; }
+.visor button[aria-disabled="true"] { opacity: .3; cursor: default; }
+.visor.parado::backdrop, .visor.parado button { animation: none; }
+.visor:not(.parado) button { transition: transform .18s ease, background-color .18s, border-color .18s, color .18s; }
+@media (hover: hover) {
+    .visor button:not([aria-disabled="true"]):hover { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); transform: scale(1.12); }
+}
+.visor button:not([aria-disabled="true"]):active { transform: scale(.9); }
+@keyframes visor-surge { from { opacity: 0; } }
+/* Tela estreita: imagem na largura toda e setas embaixo */
+@media (max-width: 719px) {
+    .visor figure { padding: 76px 12px 92px; }
+    .visor .visor-voltar, .visor .visor-avancar { top: auto; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+}

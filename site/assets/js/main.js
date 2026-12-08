@@ -995,6 +995,101 @@
         if (location.hash && location.hash !== '#nav') setTimeout(limparEndereco, 150);
     });
 
+    /* ---------- Visualizador de imagens das galerias (páginas de projeto) ---------- */
+    // Cada .galeria é uma sequência. Sem JavaScript ou sem <dialog>, o link abre a imagem como antes.
+    if (document.querySelector('.galeria') && window.HTMLDialogElement) {
+        const visor = document.createElement('dialog');
+        visor.className = 'visor';
+        visor.setAttribute('aria-label', 'Visualizador de imagens');
+        visor.innerHTML = '<button type="button" class="visor-fechar" aria-label="Fechar">✕</button>'
+            + '<button type="button" class="visor-voltar" aria-label="Imagem anterior">‹</button>'
+            + '<figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>'
+            + '<button type="button" class="visor-avancar" aria-label="Próxima imagem">›</button>';
+        document.body.append(visor);
+        const [fechar, voltar, avancar] = visor.querySelectorAll('button');
+        const foto = visor.querySelector('img');
+        const legenda = visor.querySelector('figcaption');
+        const parado = () => semMovimento || pausadas();
+        let links = [];
+        let atual = 0;
+
+        const mostrar = (i) => {
+            atual = Math.max(0, Math.min(i, links.length - 1));
+            foto.src = links[atual].href;
+            foto.alt = legenda.textContent = links[atual].querySelector('img').alt;
+            // aria-disabled (e não disabled): o foco do teclado não se perde na primeira e na última imagem
+            voltar.setAttribute('aria-disabled', String(atual === 0));
+            avancar.setAttribute('aria-disabled', String(atual === links.length - 1));
+        };
+        const passar = (passo) => {
+            const antes = atual;
+            mostrar(atual + passo);
+            if (atual !== antes && !parado()) foto.animate([{ opacity: 0, transform: `translateX(${passo * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+        };
+
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('.galeria a');
+            if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return; // com essas teclas, abre em nova aba
+            e.preventDefault();
+            links = [...link.closest('.galeria').querySelectorAll('a')];
+            mostrar(links.indexOf(link));
+            visor.classList.toggle('parado', parado());
+            // Só abre com a imagem pronta: abrir antes mostra ela grande por um instante e a animação "treme"
+            foto.decode().catch(() => {}).then(() => {
+                if (visor.open) return; // dois cliques seguidos
+                visor.showModal();
+                if (parado()) return;
+                // A imagem cresce a partir da miniatura clicada
+                const de = link.querySelector('img').getBoundingClientRect();
+                foto.getAnimations().forEach((a) => a.cancel()); // uma animação anterior distorceria a medida
+                const para = foto.getBoundingClientRect();
+                if (!para.width) return;
+                foto.animate([
+                    { transformOrigin: '0 0', transform: `translate(${de.left - para.left}px, ${de.top - para.top}px) scale(${de.width / para.width}, ${de.height / para.height})` },
+                    { transformOrigin: '0 0', transform: 'none' }
+                ], { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+            });
+        });
+
+        // Clique: o botão afunda, volta e solta um anel laranja. Seta apagada não reage.
+        const pulsar = (botao) => (parado() || botao.getAttribute('aria-disabled') === 'true') ? null : botao.animate([
+            { transform: 'scale(.82)', boxShadow: '0 0 0 0 rgba(var(--acento-rgb), .8)' },
+            { boxShadow: '0 0 0 16px rgba(var(--acento-rgb), 0)' }
+        ], { duration: 260, easing: 'ease-out' });
+        fechar.addEventListener('click', () => {
+            const efeito = pulsar(fechar);
+            if (efeito) efeito.finished.then(() => visor.close()); // fecha depois, para dar tempo de ver o clique
+            else visor.close();
+        });
+        voltar.addEventListener('click', () => { pulsar(voltar); passar(-1); });
+        avancar.addEventListener('click', () => { pulsar(avancar); passar(1); });
+        visor.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') passar(-1);
+            if (e.key === 'ArrowRight') passar(1);
+        });
+        // Roda do mouse: um passo por gesto (o touchpad dispara muitos eventos seguidos)
+        let ultimaRoda = 0;
+        visor.addEventListener('wheel', (e) => {
+            if (e.ctrlKey) return; // zoom do navegador
+            e.preventDefault();
+            const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            if (e.timeStamp - ultimaRoda > 250 && d) passar(Math.sign(d));
+            ultimaRoda = e.timeStamp;
+        }, { passive: false });
+        // Arrastar o dedo (ou o mouse) troca a imagem; um clique no fundo fecha
+        let inicioX = null;
+        let arrastou = false;
+        visor.addEventListener('pointerdown', (e) => { inicioX = e.isPrimary ? e.clientX : null; arrastou = false; });
+        visor.addEventListener('pointerup', (e) => {
+            if (inicioX === null) return;
+            const dx = e.clientX - inicioX;
+            inicioX = null;
+            if (Math.abs(dx) > 50) { arrastou = true; passar(dx < 0 ? 1 : -1); }
+        });
+        foto.draggable = false;
+        visor.addEventListener('click', (e) => { if (!arrastou && (e.target === visor || e.target.tagName === 'FIGURE')) visor.close(); });
+    }
+
     // Estado inicial da rolagem (por exemplo, ao recarregar no meio da página)
     processarRolagem();
 })();
