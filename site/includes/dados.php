@@ -23,6 +23,8 @@ define('ARQ_TENTATIVAS', RAIZ . '/data/tentativas.json');
 define('ARQ_MENSAGENS', RAIZ . '/data/mensagens.json');
 define('ARQ_EVENTOS', RAIZ . '/data/eventos.json');
 define('PASTA_PROJETOS', 'assets/img/projetos/');
+// Projetos com página de detalhes em /projetos/nome (conteúdo em projeto.php)
+define('PAGINAS_PROJETO', ['exemplo-1', 'jogo-exemplo', 'sistema-exemplo']);
 // Tempo que o formulário aberto na página continua valendo (6 horas); depois, pede para recarregar
 define('TOKEN_FORM_VALIDADE', 6 * 3600);
 // Registro de eventos de segurança: fica fora da pasta pública (um nível acima de public_html).

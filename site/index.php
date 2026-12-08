@@ -251,8 +251,8 @@ include __DIR__ . '/includes/cabecalho.php';
             // Na home: até 3 sites do painel + o software e o jogo (textos no painel); a lista completa de sites fica em projetos.php
             $todosProjetos = $projetos;
             $extras = [
-                ['categoria' => 'software', 'nome' => t('proj_leads_nome'), 'tipo' => t('proj_leads_tipo'), 'descricao' => t('proj_leads_desc'), 'imagem' => 'assets/img/projetos/sistema-exemplo.webp'],
-                ['categoria' => 'jogos', 'nome' => t('proj_astro_nome'), 'tipo' => t('proj_astro_tipo'), 'descricao' => t('proj_astro_desc'), 'url' => t('games_url'), 'imagem' => 'assets/img/projetos/jogo-exemplo.webp', 'botao' => t('games_jogar')],
+                ['id' => 'sistema-exemplo', 'categoria' => 'software', 'nome' => t('proj_leads_nome'), 'tipo' => t('proj_leads_tipo'), 'descricao' => t('proj_leads_desc'), 'imagem' => 'assets/img/projetos/sistema-exemplo.webp'],
+                ['id' => 'jogo-exemplo', 'categoria' => 'jogos', 'nome' => t('proj_astro_nome'), 'tipo' => t('proj_astro_tipo'), 'descricao' => t('proj_astro_desc'), 'url' => t('games_url'), 'imagem' => 'assets/img/projetos/jogo-exemplo.webp', 'botao' => 'Jogar'],
             ];
             $projetos = array_merge(array_slice($todosProjetos, 0, 3), $extras); ?>
             <div class="filtro" role="group" aria-label="<?= e(t('proj_filtro_rotulo')) ?>" data-filtro hidden>

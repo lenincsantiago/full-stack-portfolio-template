@@ -13,6 +13,7 @@ Site de uma página para quem vende **sites para pequenos negócios** e também 
 - um **assistente em modo terminal** (botão `?` ou Ctrl+K): responde dúvidas e aceita comandos
   (`ls`, `cat jogos`, `whoami`, `sudo contratar`), tudo no navegador, sem enviar nada a ninguém;
 - o assistente sugere "Você quis dizer?" quando há erro de digitação e mostra perguntas relacionadas;
+- uma página de detalhes por projeto (`/projetos/<nome>`), com textos e galeria de imagens;
 - uma página por serviço (`/servicos/<nome>`), com subpáginas dentro de "Sites e landing pages", política de privacidade (LGPD), página 404, `sitemap.xml`,
   `robots.txt` e `llms.txt`.
 
@@ -76,6 +77,7 @@ sem tela de abertura). O botão "Pausar animações" no rodapé faz o mesmo para
 site/                 arquivos publicados no servidor
   index.php           página inicial
   servico.php         página de cada serviço (/servicos/<slug>)
+  projeto.php         detalhes de cada projeto (/projetos/<nome>); a lista fica em includes/dados.php
   exemplos/           mini-páginas que aparecem no celular da primeira tela
   includes/           funções e textos padrão (bloqueado no navegador)
   data/site.json      conteúdo do site

@@ -11,6 +11,9 @@ if ($caminho === '/llms.txt')    { require $raiz . '/llms.php'; return true; }
 if (preg_match('#^/servicos/(?:sites-e-landing-pages/)?([a-z0-9-]+)/?$#', $caminho, $m)) {
     $_GET['s'] = $m[1]; $_SERVER['SCRIPT_NAME'] = '/servico.php'; require $raiz . '/servico.php'; return true;
 }
+if (preg_match('#^/projetos/([a-z0-9-]+)/?$#', $caminho, $m)) {
+    $_GET['p'] = $m[1]; $_SERVER['SCRIPT_NAME'] = '/projeto.php'; require $raiz . '/projeto.php'; return true;
+}
 if (preg_match('#^/(politica-de-privacidade|projetos|contato|evento)\.php$#', $caminho, $m) && in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true)) {
     header('Location: /' . $m[1], true, 301); return true;
 }

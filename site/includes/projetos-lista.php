@@ -7,7 +7,7 @@ $h = ($nivelTitulo ?? 3) === 2 ? 'h2' : 'h3';
         $nomeProjeto = (string) ($p['nome'] ?? '');
         $urlProjeto = validar_url($p['url'] ?? '') ?? '#';
         $temLink = $urlProjeto !== '#';
-        $dominio = $temLink ? preg_replace('/^www\./', '', (string) parse_url($urlProjeto, PHP_URL_HOST)) : '';
+        $dominio = $temLink ? preg_replace('/^www\./', '', (string) parse_url($urlProjeto, PHP_URL_HOST)) . rtrim((string) parse_url($urlProjeto, PHP_URL_PATH), '/') : '';
     ?>
     <li class="projeto" data-categoria="<?= e((string) ($p['categoria'] ?? 'sites')) ?>">
         <?php if ($temLink): ?>
@@ -30,9 +30,14 @@ $h = ($nivelTitulo ?? 3) === 2 ? 'h2' : 'h3';
             <?php if (!empty($p['descricao'])): ?>
             <p><?= e($p['descricao']) ?></p>
             <?php endif; ?>
+            <div class="projeto-acoes">
             <?php if ($temLink): ?>
             <a href="<?= e($urlProjeto) ?>" <?= LINK_EXTERNO ?> class="btn btn-linha projeto-botao" data-evento="ver_projeto"><?= e((string) ($p['botao'] ?? t('btn_ver_site'))) ?><span class="sr-only">: <?= e($nomeProjeto) ?> (abre em nova aba)</span> <span aria-hidden="true">→</span></a>
             <?php endif; ?>
+            <?php if (in_array($p['id'] ?? '', PAGINAS_PROJETO, true)): ?>
+            <a href="projetos/<?= e($p['id']) ?>" class="btn-texto">Ver detalhes<span class="sr-only">: <?= e($nomeProjeto) ?></span></a>
+            <?php endif; ?>
+            </div>
         </div>
     </li>
     <?php endforeach; ?>

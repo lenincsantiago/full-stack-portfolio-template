@@ -24,6 +24,9 @@ $paginas = [
 if (count(array_filter((array) ($site['projetos'] ?? []), 'is_array')) > 1) {
     $paginas[] = ['projetos', $mudou('projetos.php', 'data/site.json')];
 }
+foreach (PAGINAS_PROJETO as $p) {
+    $paginas[] = ['projetos/' . $p, $mudou('projeto.php')];
+}
 foreach ($site['servicos'] ?? [] as $s) {
     if (!empty($s['slug']) && is_string($s['slug'])) {
         $paginas[] = [url_servico($s['slug']), $mudou('servico.php', 'data/site.json')];

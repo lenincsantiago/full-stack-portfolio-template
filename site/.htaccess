@@ -46,6 +46,9 @@ ServerSignature Off
     # Páginas de serviço com endereço limpo. O endereço antigo (servico.php?s=nome) vai para o novo com 301 (feito no servico.php).
     RewriteRule ^servicos/(?:sites-e-landing-pages/)?([a-z0-9-]+)/?$ servico.php?s=$1 [L,QSA]
 
+    # Página de detalhes de cada projeto
+    RewriteRule ^projetos/([a-z0-9-]+)/?$ projeto.php?p=$1 [L,QSA]
+
     # Demais páginas sem ".php" no endereço: /projetos.php vai para /projetos (só GET; o envio de formulário não é redirecionado)
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{THE_REQUEST} \s/+(politica-de-privacidade|projetos|contato|evento)\.php[\s?]
