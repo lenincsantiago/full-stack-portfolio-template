@@ -1711,3 +1711,29 @@ html:has(.visor[open]) { overflow: hidden; scrollbar-gutter: stable; }
     .visor figure { padding: 76px 12px 92px; }
     .visor .visor-voltar, .visor .visor-avancar { top: auto; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Botões com sombra dura, sempre visível contra o fundo: clara sobre o grafite, escura sobre as camadas coloridas
+   (laranja, ciano, claro) e no botão do WhatsApp (verde claro). Hover: sobe 1px e a sombra cresce. Clique: afunda e a sombra some. */
+:root { --sombra-escura: 4px 4px 0 #000; --sombra-clara: 4px 4px 0 rgba(243, 241, 234, .55); }
+.btn, .btn-topo, .filtro button, .chat-enviar, .chat-abrir, .topo-btn { --sb: var(--sombra-clara); --sb-hover: 6px 6px 0 rgba(243, 241, 234, .55); }
+.camada .btn, .wa-flutuante { --sb: var(--sombra-escura); --sb-hover: 6px 6px 0 #000; }
+.btn, .btn-topo, .wa-flutuante, .filtro button, .chat-enviar, .chat-abrir, .topo-btn { box-shadow: var(--sb); }
+.btn, .btn-topo, .wa-flutuante, .filtro button, .chat-enviar, .chat-abrir, .topo-btn {
+    transition-property: transform, box-shadow, background-color, border-color, color, opacity, visibility;
+}
+.btn:hover, .btn-topo:hover, .filtro button:hover, .chat-enviar:hover { transform: translate(-1px, -1px); box-shadow: var(--sb-hover); }
+.btn:active, .btn-topo:active, .filtro button:active, .chat-enviar:active,
+.wa-flutuante:active, .chat-abrir:active, .topo-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 transparent; }
+/* Foco por teclado: o anel antigo dos flutuantes substituía a sombra; mantém os dois */
+.wa-flutuante:focus-visible, .chat-abrir:focus-visible, .topo-btn:focus-visible { box-shadow: var(--sb), 0 0 0 4px var(--acento); }
+/* Celular (toque): sem hover preso, só o clique mexe */
+@media (hover: none) {
+    .btn:hover:not(:active), .btn-topo:hover:not(:active), .filtro button:hover:not(:active), .chat-enviar:hover:not(:active) { transform: none; box-shadow: var(--sb); }
+}
+/* Mesma sombra nos atalhos do assistente, no fechar do assistente e nos botões do visualizador de imagens (menores: 3px) */
+.chat-atalho, .chat-fechar, .visor button { box-shadow: 3px 3px 0 rgba(243, 241, 234, .55); }
+.chat-atalho:hover, .chat-fechar:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(243, 241, 234, .55); }
+.chat-atalho:active, .chat-fechar:active, .visor button:not([aria-disabled="true"]):active { box-shadow: 0 0 0 transparent; }
+.chat-atalho:active, .chat-fechar:active { transform: translate(3px, 3px); }
+.visor button[aria-disabled="true"] { box-shadow: none; }
+@media (hover: none) { .chat-atalho:hover:not(:active), .chat-fechar:hover:not(:active) { transform: none; box-shadow: 3px 3px 0 rgba(243, 241, 234, .55); } }
