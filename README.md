@@ -1,5 +1,7 @@
 # Modelo de portfólio full stack: sites, jogos 3D e sistemas (PHP, sem banco de dados)
 
+**pt-BR** · [English below](#english)
+
 Site de uma página para quem vende **sites para pequenos negócios** e também faz **jogos 3D** e
 **sistemas sob medida**. Visual escuro com laranja e ciano, cantos retos. Tem:
 
@@ -95,3 +97,85 @@ roteador-local.php    roteador para testar com o servidor do PHP
 
 MIT, © 2026 Lenin Cavichioli Santiago. Veja o arquivo `LICENSE`. Quem usar o modelo pode alterar e vender, desde que
 mantenha o aviso de licença. As bibliotecas e fontes acima seguem as licenças delas.
+
+
+---
+
+## English
+
+**Full stack portfolio template: websites, 3D games and systems (PHP, no database)**
+
+A one-page site for people who sell **websites for small businesses** and also build **3D games** and **custom systems**. Dark look with orange and cyan, square corners. It includes:
+
+- a header with a rotating title and a phone with working buttons (back, forward and tabs) that switches between website examples (mini pages for fictional businesses);
+- three colored "layers" (Sites, Systems, Games) that stack up as you scroll;
+- projects, "How it works" (what every site includes, step by step, and how to hire), about, FAQ and a contact form;
+- a menu with an underline on the section on screen, and floating buttons (WhatsApp, assistant and back to top) that appear and disappear as you scroll;
+- a **terminal-style assistant** (`?` button or Ctrl+K): it answers questions and accepts commands (`ls`, `cat jogos`, `whoami`, `sudo contratar`), all in the browser, sending nothing to anyone;
+- the assistant suggests "Did you mean?" when there is a typo and shows related questions;
+- a details page per project (`/projetos/<name>`), with texts and an image gallery;
+- a page per service (`/servicos/<name>`), with subpages inside "Sites and landing pages", a privacy policy (LGPD), a 404 page, `sitemap.xml`, `robots.txt` and `llms.txt`.
+
+Built with HTML5, CSS3, plain JavaScript and PHP. No database: the content lives in `site/data/site.json` and the default texts in `site/includes/textos.php`.
+
+> This repository is a **neutral template**. Name, brand, photo, contacts, city, projects, the sample game and the sample system are yours to replace.
+
+## Requirements
+
+- PHP 8 or newer, with the `mbstring` extension.
+- Apache/LiteSpeed hosting (the `.htaccess` is ready) or PHP's built-in server for testing.
+- Node.js (optional), only to run the tests: `node --test site/tests/`.
+
+## Run on your computer
+
+```bash
+cp site/config.exemplo.php site/config.php
+php -S 127.0.0.1:8080 -t site roteador-local.php
+```
+
+Open `http://127.0.0.1:8080`. `roteador-local.php` mimics the `.htaccess` rules (blocking internal folders, `sitemap.xml`, `robots.txt`, service pages).
+
+## Configure
+
+1. **`site/config.php`**: the site domain and the email that receives the contact form.
+2. **`site/data/site.json`**: name, brand, WhatsApp, email, LinkedIn, city, "About" text, services (the three main ones live at `/servicos/<slug>`; the others become subpages at `/servicos/sites-e-landing-pages/<slug>`; the list of main ones is in `site/includes/dados.php`), steps, projects, FAQ and the assistant's answers. After editing, make sure the file is still valid JSON.
+   **Form email:** many hosts refuse PHP's `mail()`. Create a mailbox on your own domain and put its details in `site/data/smtp.json` (kept out of git):
+   `{"host": "smtp.yourdomain.com", "porta": 465, "usuario": "noreply@yourdomain.com", "senha": "..."}`.
+3. **Section texts, buttons, layers, sample game and system**: `site/includes/textos.php`. Each line has the description, the type and the default text (the last item). Change only the default text. Search for `Seu Nome`, `Sua Marca`, `Sua Cidade`, `seu-usuario` and `exemplo.com.br`.
+4. **Images**: replace `site/assets/img/perfil-*.webp`, `logo-simbolo.svg`, `favicon.svg`, the `.png` icons, `og-image.png` (1200x630), `site/assets/img/projetos/` and `site/assets/img/camadas/`.
+5. **Phone with examples**: the mini pages are in `site/exemplos/` (fictional businesses).
+6. **Privacy policy**: the texts are an **example**. Review them carefully for the LGPD (or your local law, such as GDPR or CCPA) and your own case (hosting, email provider, where the servers are, the data you collect).
+
+## Accessibility and motion
+
+With "reduce motion" turned on in the system, nothing moves (no scroll animations, no title swapping, no intro screen). The "Pausar animações" (pause animations) button in the footer does the same for anyone who prefers it.
+
+## Security
+
+- Never push `site/config.php`, `site/data/smtp.json` or the runtime files in `site/data/` (`sal.json`, `tentativas.json`, `eventos.json`, `segredo.json`, `mensagens.json` and the `.lock` files) to GitHub. The `.gitignore` already handles this, but check before every push.
+- The Content Security Policy (CSP) only accepts files from the site itself: no CDN and no `style=` in the HTML.
+- In production, when updating the site, don't delete the files in `data/` that the server created.
+
+## Structure
+
+```
+site/                 files published on the server
+  index.php           home page
+  servico.php         page for each service (/servicos/<slug>)
+  projeto.php         details for each project (/projetos/<name>); the list is in includes/dados.php
+  exemplos/           mini pages shown in the phone on the first screen
+  includes/           functions and default texts (blocked in the browser)
+  data/site.json      site content
+  assets/             css, js, fonts, images and libraries (assets/vendor)
+  tests/              terminal and assistant tests (node --test)
+roteador-local.php    router for testing with PHP's server
+```
+
+## Included libraries
+
+- [GSAP](https://gsap.com) and ScrollTrigger (scroll animations), under the GSAP license.
+- Inter and JetBrains Mono fonts, OFL license (license files in `site/assets/fonts/`).
+
+## License
+
+MIT, © 2026 Lenin Cavichioli Santiago. See the `LICENSE` file. Anyone using the template may change and sell it, as long as they keep the license notice. The libraries and fonts above follow their own licenses.
