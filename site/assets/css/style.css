@@ -90,7 +90,7 @@ body {
     background: var(--fundo);
     color: var(--texto);
     font-family: var(--f-corpo);
-    font-size: 1.0625rem;
+    font-size: 1.05rem;
     line-height: 1.6;
     overflow-x: hidden;
     overflow-x: clip;
@@ -186,7 +186,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 /* Botão do topo */
 .btn-topo {
     display: inline-flex; align-items: center; min-height: 44px;
-    padding: 10px 14px; border-radius: 12px; font-size: .85rem; font-weight: 700;
+    padding: 11px 14px; border-radius: 12px; font-size: .85rem; font-weight: 700;
     background: var(--acento); color: var(--sobre-acento); white-space: nowrap;
     transition: transform var(--dur-clique) var(--ease-padrao), box-shadow var(--dur-micro) var(--ease-padrao);
 }
@@ -195,8 +195,8 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 @media (max-width: 380px) {
     .barra { gap: 6px; padding-left: 12px; }
     .barra-direita { gap: 2px; }
-    .marca { font-size: .98rem; gap: 6px; }
-    .btn-topo { padding: 10px; font-size: .8rem; }
+    .marca { font-size: .95rem; gap: 6px; }
+    .btn-topo { padding: 10px; font-size: .85rem; }
 }
 
 /* ---------- Topo (hero) ---------- */
@@ -392,6 +392,8 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 .ce-rodape > svg, .ce-nav > svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); margin-top: calc(5 * var(--u)); }
 /* Botões que funcionam: ocupam o mesmo espaço do desenho (a barra não muda); a área de toque, invisível, é maior */
 .ce-nav { position: relative; width: calc(17 * var(--u)); height: calc(22 * var(--u)); display: flex; justify-content: center; align-items: flex-start; padding: 0; border: 0; border-radius: calc(5 * var(--u)); background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+/* WCAG 2.2 (2.5.8): a caixa do botão chega a 28 px (a moldura do celular de exemplo é reduzida na tela, e 28 ainda dá mais de 24); margem e padding mantêm o desenho no mesmo lugar */
+.ce-nav { box-sizing: border-box; min-width: 28px; min-height: 28px; margin: min(0px, calc((22 * var(--u) - 28px) / 2)) min(0px, calc((17 * var(--u) - 28px) / 2)); padding-top: max(0px, calc((28px - 22 * var(--u)) / 2)); }
 .ce-nav > * { flex-shrink: 0; }
 .ce-nav::after { content: ''; position: absolute; inset: 0 calc(-11 * var(--u)) calc(-14 * var(--u)); }
 .ce-nav[aria-disabled="true"] { opacity: .38; cursor: default; }
@@ -588,8 +590,8 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 /* Moldura de navegador: barra escura com o endereço, e o print por baixo */
 .projeto-barra { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; background: var(--tinta); }
 .projeto-barra i { width: 9px; height: 9px; border-radius: 50%; background: rgba(239, 231, 218, .3); }
-.projeto-dominio { flex: 1; min-width: 0; margin-left: 2px; padding: 4px 8px; border-radius: 999px; background: rgba(239, 231, 218, .12); color: var(--tinta-texto); font-size: .72rem; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (min-width: 1200px) { .projeto-dominio { font-size: .82rem; } }
+.projeto-dominio { flex: 1; min-width: 0; margin-left: 2px; padding: 4px 8px; border-radius: 999px; background: rgba(239, 231, 218, .12); color: var(--tinta-texto); font-size: .85rem; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 1200px) { .projeto-dominio { font-size: .85rem; } }
 .projeto-imagem img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top center; transition: transform var(--dur-padrao) var(--ease-saida); }
 .projeto-imagem:has(.projeto-barra) { aspect-ratio: auto; }
 .projeto-imagem:has(.projeto-sem-imagem) { aspect-ratio: 3 / 2; }
@@ -666,13 +668,13 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 .faq summary {
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
     min-height: 60px; padding: 14px 4px;
-    cursor: pointer; font-weight: 700; font-size: 1.08rem; color: var(--texto); list-style: none;
+    cursor: pointer; font-weight: 700; font-size: 1.05rem; color: var(--texto); list-style: none;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq-ajuda { margin-top: var(--esp-5); }
 /* Botão cheio na cor do acento: é o caminho para quem terminou as perguntas e ainda tem dúvida */
 .link-assistente {
-    font: inherit; font-size: 1.05rem; font-weight: 700; min-height: 48px; padding: 12px 22px; cursor: pointer;
+    font: inherit; font-size: 1.05rem; font-weight: 700; min-height: 48px; padding: 13px 22px; cursor: pointer;
     background: var(--acento); color: var(--sobre-acento); border: 1px solid var(--acento); border-radius: 999px;
     transition: border-color var(--dur-micro) var(--ease-padrao), background-color var(--dur-micro) var(--ease-padrao), transform var(--dur-clique, .1s) var(--ease-padrao);
 }
@@ -786,7 +788,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 .etapas { display: grid; max-width: var(--medida); border-top: 1px solid var(--linha-forte); }
 .etapas > li { position: relative; padding: 22px 0 22px 64px; border-bottom: 1px solid var(--linha); }
 .etapa-num { position: absolute; left: 0; top: 20px; font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--acento); }
-.etapas h4 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.15; }
+.etapas h4 { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.15; }
 .etapas p { color: var(--suave); }
 /* Como contratar: os dois modelos lado a lado */
 .modelos { display: grid; gap: var(--esp-4); margin-top: var(--esp-5); }
@@ -949,7 +951,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
     padding: 16px; display: grid; gap: 10px; align-content: start;
 }
 .chat-bolha {
-    max-width: 90%; padding: 11px 14px; border-radius: 16px; font-size: .97rem; line-height: 1.5;
+    max-width: 90%; padding: 11px 14px; border-radius: 16px; font-size: .95rem; line-height: 1.5;
     animation: linha-entra var(--dur-rapida) var(--ease-saida) both;
 }
 .chat-bolha p { margin: 0; }
@@ -959,7 +961,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
 }
 .chat-usuario { justify-self: end; background: var(--acento); color: var(--sobre-acento); font-weight: 600; border-bottom-right-radius: 6px; }
 .chat-link {
-    justify-self: start; color: var(--acento); font-weight: 700; font-size: .92rem;
+    justify-self: start; color: var(--acento); font-weight: 700; font-size: .9rem;
     text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center;
 }
 .chat-form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--linha); }
@@ -988,7 +990,7 @@ a, button, summary, label, input, textarea { touch-action: manipulation; }
     .chat-painel { width: min(420px, calc(100vw - 32px)); }
     .chat-abrir, .wa-flutuante { min-width: 0; width: 56px; height: 56px; min-height: 56px; padding: 0; gap: 0; border-radius: 50%; }
     .chat-abrir-texto, .wa-texto { display: none; }
-    .chat-abrir-icone { width: 32px; height: 32px; font-size: 1.15rem; }
+    .chat-abrir-icone { width: 32px; height: 32px; font-size: 1.2rem; }
     .wa-flutuante .wa-icone { width: 30px; height: 30px; }
 }
 
@@ -1397,7 +1399,7 @@ html.boot-saindo body[data-boot]::before { animation: none; opacity: 0; visibili
 .painel-numeros p { background: #f1f0ec; padding: 10px; }
 .painel-numeros span { display: block; font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .painel-numeros p:nth-child(2) span { color: #b54700; }
-.painel-numeros small { color: #555; font-size: .8rem; }
+.painel-numeros small { color: #555; font-size: .85rem; }
 .painel-barras { display: flex; align-items: flex-end; gap: 8px; height: 110px; margin-bottom: 16px; }
 .painel-barras span { flex: 1; height: 30%; background: var(--fundo); position: relative; transform-origin: bottom; }
 .painel-barras span:nth-child(2) { height: 50%; }
@@ -1405,15 +1407,15 @@ html.boot-saindo body[data-boot]::before { animation: none; opacity: 0; visibili
 .painel-barras span:nth-child(4) { height: 70%; }
 .painel-barras span:nth-child(5) { height: 60%; }
 .painel-barras span:nth-child(6) { height: 90%; background: #b54700; }
-.painel-barras i { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-style: normal; font-size: .72rem; color: #555; }
+.painel-barras i { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-style: normal; font-size: .85rem; color: #555; }
 .painel-tabela { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: .9rem; }
 .painel-tabela th { text-align: left; font-weight: 600; color: #555; padding: 6px 4px; border-bottom: 1px solid #ddd; }
 .painel-tabela td { padding: 8px 4px; border-bottom: 1px solid #eee; }
-.et { padding: 2px 8px; font-size: .8rem; font-weight: 700; }
+.et { padding: 2px 8px; font-size: .85rem; font-weight: 700; }
 .et-quente { background: #ffe1cc; color: #8a3200; }
 .et-morno { background: #fff2c2; color: #6b5200; }
 .et-frio { background: #d8f6ff; color: #00566b; }
-.painel figcaption { margin-top: 12px; color: #555; font-size: .8rem; }
+.painel figcaption { margin-top: 12px; color: #555; font-size: .85rem; }
 
 /* ---------- Terminal: preto, borda ciano ---------- */
 
@@ -1501,7 +1503,7 @@ html.animacoes-pausadas .camada { position: relative; }
 @media (min-width: 1024px) and (max-width: 1859px) {
     .chat-abrir, .wa-flutuante { min-width: 0; width: 56px; height: 56px; min-height: 56px; padding: 0; gap: 0; border-radius: 50%; justify-content: center; }
     .chat-abrir-texto, .wa-texto { display: none; }
-    .chat-abrir-icone { width: 32px; height: 32px; font-size: 1.15rem; }
+    .chat-abrir-icone { width: 32px; height: 32px; font-size: 1.2rem; }
 }
 
 /* Auditoria final: uma só margem esquerda para tudo (menu, topo, camadas, seções e rodapé).
@@ -1531,12 +1533,12 @@ html.animacoes-pausadas .camada { position: relative; }
 .outras-frentes { max-width: var(--medida); margin: var(--esp-4) 0; padding-left: 12px; border-left: 3px solid var(--ciano); color: var(--suave); font-size: .95rem; }
 
 /* ---------- Assistente em modo terminal: mesmo cérebro do terminal da página, com cara de janela de terminal ---------- */
-.chat-abrir-icone { font-family: var(--f-mono); font-size: 1.15rem; font-weight: 700; }
+.chat-abrir-icone { font-family: var(--f-mono); font-size: 1.2rem; font-weight: 700; }
 .chat-painel { background: var(--tinta); border-color: rgba(var(--ciano-rgb), .45); box-shadow: 0 0 0 1px rgba(var(--ciano-rgb), .12), 0 24px 50px -20px rgba(0, 0, 0, .7); }
 .chat-cabeca { gap: 10px; background: var(--painel); }
 /* Três luzes de janela (enfeite) antes do título */
 .chat-cabeca::before { content: ''; flex: none; width: 34px; height: 10px; background: radial-gradient(circle at 5px 5px, var(--acento) 4px, transparent 4.5px), radial-gradient(circle at 17px 5px, var(--ciano) 4px, transparent 4.5px), radial-gradient(circle at 29px 5px, var(--suave) 4px, transparent 4.5px); }
-.chat-cabeca strong { margin-right: auto; font-size: .98rem; }
+.chat-cabeca strong { margin-right: auto; font-size: .95rem; }
 .chat-caminho { font: .78rem var(--f-mono); color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .chat-painel { container-type: inline-size; }
 .chat-cabeca strong { white-space: nowrap; }
@@ -1651,8 +1653,8 @@ html.animacoes-pausadas .camada { position: relative; }
     .painel-numeros span { font-size: 1.4rem; }
     .painel-numeros small { overflow-wrap: anywhere; }
 }
-.painel figcaption { font-size: .875rem; }
-@media (max-width: 719px) { .btn-topo { font-size: .875rem; } }
+.painel figcaption { font-size: .85rem; }
+@media (max-width: 719px) { .btn-topo { font-size: .85rem; } }
 /* Celular deitado: o celular de exemplo do topo cabe na altura da tela */
 @media (max-height: 500px) and (orientation: landscape) { .celular-exemplo { --ce-largura: 150px; } }
 /* Projeto sem barra de navegador (Sistema Exemplo): a imagem ocupa a caixa toda, sem faixa vazia embaixo */
@@ -1744,4 +1746,44 @@ html:has(.visor[open]) { overflow: hidden; scrollbar-gutter: stable; }
 html:not(.mostrar-tudo):not(:has(:target)) :is(#projetos, #depoimentos, #processo, #servicos, #contratar, #sobre, #faq, #contato) {
     content-visibility: auto;
     contain-intrinsic-size: auto 900px;
+}
+
+/* Auditoria 22/12, lote 3 */
+/* T2: até 1099px os botões "?" e "voltar ao topo" ficam empilhados à direita, acima do WhatsApp,
+   para não cobrirem o texto (alinhado à esquerda); o painel do assistente abre do mesmo lado */
+@media (max-width: 1099px) {
+    .chat-abrir { left: auto; right: 14px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .topo-btn { left: auto; right: 18px; bottom: calc(152px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 720px) and (max-width: 1099px) {
+    .chat-painel { left: auto; right: 16px; }
+}
+/* T3: no tablet (2 colunas), o último projeto sozinho na linha fica centralizado, com a largura de uma coluna */
+@media (min-width: 720px) and (max-width: 1023px) {
+    .projeto:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 22px) / 2); }
+}
+/* N1: com o texto ampliado (zoom só de texto), o menu do topo quebra em duas linhas em vez de passar da tela */
+@media (min-width: 1024px) {
+    .nav, .js .nav { flex-wrap: wrap; }
+    .barra { flex-wrap: wrap; }
+}
+/* N1: a legenda do celular de exemplo pode quebrar linha quando o texto é ampliado (no tamanho normal cabe numa linha) */
+.ce-legenda { white-space: normal; max-width: 100%; text-wrap: balance; }
+/* N2: impressão. Papel branco, texto preto, sem enfeites nem botões que só funcionam na tela */
+@media print {
+    :root { color-scheme: light !important; }
+    html, body { background: #fff !important; color: #000 !important; height: auto !important; min-height: 0 !important; }
+    dialog { display: none !important; }
+    *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important;
+        background: transparent !important; color: #000 !important; border-color: #bbb !important; }
+    .letreiro, .progresso, .nav, .hamb, .pular, .chat-abrir, .chat-painel, .wa-flutuante, .topo-btn,
+    .celular-exemplo, .web-fone, .jogo-capa, .camada-visual, .form-contato, .privacidade-form, .contato-lado .btn { display: none !important; }
+    .barra { position: static !important; background: none !important; }
+    .camada, .secao, .topo-hero, .rodape { position: static !important; background: #fff !important; color: #000 !important; min-height: 0 !important; padding-top: 16px !important; padding-bottom: 16px !important; transform: none !important; }
+    .camada *, .secao *, .topo-hero *, .rodape * { color: #000 !important; }
+    a { text-decoration: underline; }
+    h1, h2, h3 { break-after: avoid; }
+    .projeto, .modelo, .faq details { break-inside: avoid; }
+    /* Perguntas frequentes impressas abertas */
+    details::details-content { content-visibility: visible; block-size: auto; }
 }

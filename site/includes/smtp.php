@@ -51,6 +51,10 @@ function enviar_smtp(array $c, string $para, string $assunto, string $corpo, arr
         return str_starts_with($resp, $esperado) ? $resp : null;
     };
 
+    // Só portas com criptografia (465 = SSL direto, 587 = STARTTLS): em outra porta a senha iria em texto puro
+    if (!in_array($c['porta'], [465, 587], true)) {
+        return $falhar("porta {$c['porta']} sem criptografia");
+    }
     $fp = @stream_socket_client(($c['porta'] === 465 ? 'ssl://' : 'tcp://') . $c['host'] . ':' . $c['porta'], $no, $msg, 10);
     if (!$fp) {
         return $falhar("não conectou a {$c['host']}:{$c['porta']} ($msg)");

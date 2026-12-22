@@ -297,7 +297,12 @@ function chave_anonima(string $prefixo): string
             $s = ['dia' => $hoje, 'sal' => bin2hex(random_bytes(16))];
         }
         return (string) $s['sal'];
-    });
+    }, $gravou);
+    // Sem conseguir gravar o sal, cada visita teria um sal novo e o limite por pessoa nunca valeria:
+    // usa um sal do dia derivado do segredo do site (o mesmo o dia todo, sem arquivo)
+    if (!$gravou) {
+        $sal = hash_hmac('sha256', 'sal|' . $hoje, segredo_site());
+    }
     // IPv6: a mesma conexão costuma trocar o fim do endereço, então conta pelo bloco /64
     $ip = ip_cliente();
     if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
@@ -455,7 +460,7 @@ function token_formulario(): string
 
 function token_formulario_ok(mixed $token): bool
 {
-    if (!is_string($token) || !preg_match('/^(\d{10})\.([0-9a-f]{64})$/', $token, $m)) {
+    if (segredo_site() === '' || !is_string($token) || !preg_match('/^(\d{10})\.([0-9a-f]{64})$/', $token, $m)) {
         return false;
     }
     $idade = time() - (int) $m[1];
@@ -488,10 +493,10 @@ function segredo_site(): string
     if ($gravou) {
         return $segredo = $novo;
     }
-    // data/ sem permissão de escrita (ou arquivo estragado): um segredo novo a cada visita recusaria
-    // todo envio do formulário. Usa um derivado fixo do caminho do site, que só existe no servidor.
-    error_log('[site] data/segredo.json não pôde ser gravado; usando segredo derivado do config.php.');
-    return $segredo = hash('sha256', 'segredo-formulario|' . (string) RAIZ);
+    // data/ sem permissão de escrita (ou arquivo estragado): sem segredo confiável o formulário fica
+    // desligado (token sempre recusado). Um segredo "reserva" derivado do caminho do site seria adivinhável.
+    error_log('[site] data/segredo.json não pôde ser gravado; formulário recusa envios até corrigir.');
+    return $segredo = '';
 }
 
 /**

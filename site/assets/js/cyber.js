@@ -6,7 +6,8 @@
     'use strict';
     const raiz = document.documentElement;
     const base = (document.currentScript && document.currentScript.src) || location.href;
-    const vendor = (arq) => new URL('../vendor/' + arq, base).href;
+    // A versão no endereço faz o navegador baixar de novo quando o GSAP é atualizado (o cache dura 1 ano)
+    const vendor = (arq) => new URL('../vendor/' + arq + '?v=3.15.1', base).href;
     const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const parado = () => reduzido || raiz.classList.contains('animacoes-pausadas') || document.hidden;
 
