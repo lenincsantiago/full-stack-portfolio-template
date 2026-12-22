@@ -1787,3 +1787,6 @@ html:not(.mostrar-tudo):not(:has(:target)) :is(#projetos, #depoimentos, #process
     /* Perguntas frequentes impressas abertas */
     details::details-content { content-visibility: visible; block-size: auto; }
 }
+/* Volta do formulário: sem rolagem suave na chegada (o cedo.js liga e o main.js desliga) */
+html.chegada-direta { scroll-behavior: auto; }
+

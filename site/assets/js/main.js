@@ -256,8 +256,10 @@
     // Rola até o aviso do formulário (não depende do navegador achar o #contato) e só então limpa o endereço
     if (new URLSearchParams(location.search).has('contato')) {
         const irAoAviso = () => {
-            const aviso = document.getElementById('aviso-contato');
-            if (aviso) aviso.scrollIntoView({ behavior: 'instant', block: 'center' });
+            // Começo da seção de contato (título logo abaixo do menu fixo); o aviso fica visível logo abaixo do título
+            const alvo = document.getElementById('contato') || document.getElementById('aviso-contato');
+            if (alvo) alvo.scrollIntoView({ behavior: 'instant', block: 'start' });
+            raiz.classList.remove('chegada-direta'); // a rolagem suave volta para os cliques do menu
             history.replaceState(history.state, '', location.pathname);
         };
         if (document.readyState === 'complete') irAoAviso();

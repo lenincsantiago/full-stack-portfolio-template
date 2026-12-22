@@ -2,6 +2,9 @@
 // Assim o que depende do JavaScript (bolinhas e botão de pausa do celular, menu) já nasce no lugar certo,
 // sem esperar o main.js, que carrega depois. Não pode ser inline: a política de segurança só aceita scripts do próprio site.
 document.documentElement.classList.add('js');
+// Volta do formulário (?contato=...): a chegada ao #contato fica instantânea. Uma rolagem suave do navegador
+// ainda andando brigaria com a do main.js e terminaria no rodapé. O main.js tira a classe depois de posicionar.
+if (/[?&]contato=/.test(location.search)) document.documentElement.classList.add('chegada-direta');
 // Sequência de boot: só na primeira visita, só na página inicial e nunca com "menos movimento" ou animações pausadas.
 // O CSS esconde sozinho em 1,6 s (mesmo se o cyber.js falhar); qualquer tecla ou toque pula.
 (function () { try {
