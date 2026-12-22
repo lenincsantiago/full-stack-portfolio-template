@@ -39,7 +39,8 @@ $grafo = [];
 $migalhas = [];
 if ($atual) {
     $tituloServico = (string) ($atual['titulo'] ?? '');
-    $titulo = $tituloServico . ' | Sua Marca';
+    // Título próprio para o Google (opcional); sem ele, usa o nome do serviço
+    $titulo = trim((string) ($atual['seo_titulo'] ?? '') ?: $tituloServico) . ' | Sua Marca';
     // Descrição própria para o Google (campo do painel); sem ela, usa a descrição curta do cartão
     $descricaoSeo = trim((string) ($atual['seo'] ?? ''));
     $descricao = $descricaoSeo !== ''

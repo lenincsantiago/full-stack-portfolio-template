@@ -40,7 +40,7 @@
                 <h2 class="rodape-titulo"><?= e(t('rodape_col_contato')) ?></h2>
                 <a href="<?= e($wa) ?>" <?= LINK_EXTERNO ?> data-evento="whatsapp_contato">WhatsApp</a>
                 <?php if (!empty($site['email'])): ?>
-                <a href="mailto:<?= e($site['email']) ?>" data-evento="email_contato"><?= e($site['email']) ?></a>
+                <a href="mailto:<?= e($site['email']) ?>" data-evento="email_contato"><?= str_replace('@', '<wbr>@', e($site['email'])) ?></a>
                 <?php endif; ?>
                 <?php foreach ($perfis ?? [] as $perfil): ?>
                 <a href="<?= e($perfil) ?>" <?= LINK_EXTERNO ?>>LinkedIn<span class="sr-only"> (abre em nova aba)</span></a>

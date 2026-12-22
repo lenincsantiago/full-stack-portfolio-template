@@ -51,8 +51,9 @@ $baseRaiz = true;
 $indexar = (bool) $p;
 $pagina = 'projeto';
 $grafo = [];
-$titulo = ($p['nome'] ?? 'Projeto não encontrado') . ' | Sua Marca';
-$descricao = descricao_meta($p['resumo'] ?? (string) ($site['seo']['descricao'] ?? ''), t('serv_descricao_extra'));
+// 'seo_titulo' e 'seo' são opcionais: título e descrição próprios para o Google
+$titulo = ($p['seo_titulo'] ?? $p['nome'] ?? 'Projeto não encontrado') . ' | Sua Marca';
+$descricao = isset($p['seo']) ? descricao_meta($p['seo']) : descricao_meta($p['resumo'] ?? (string) ($site['seo']['descricao'] ?? ''), t('serv_descricao_extra'));
 if ($p) {
     $canonico = 'projetos/' . $slug;
     $migalhas = [[t('menu_projetos'), '#projetos'], [$p['nome'], $canonico]];

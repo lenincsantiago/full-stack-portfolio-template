@@ -435,7 +435,7 @@ include __DIR__ . '/includes/cabecalho.php';
                 </div>
                 <button type="submit" class="btn btn-sol"><?= e(t('btn_enviar')) ?></button>
             </form>
-            <p class="privacidade-form"><?= e(t('form_privacidade')) ?> <a href="politica-de-privacidade"><?= e(t('form_link_politica')) ?></a>.</p>
+            <p class="privacidade-form"><?= e(t('form_privacidade')) ?> <span class="nw"><a href="politica-de-privacidade"><?= e(t('form_link_politica')) ?></a>.</span></p>
             </div>
         </section>
     </main>
