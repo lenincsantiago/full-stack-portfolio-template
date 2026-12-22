@@ -420,7 +420,7 @@
                 if (!alvo) { linkBotao(b, './' + r.alvo, 'Ver na página inicial', false); return true; }
                 if (telaPequena.matches) { alternar(false); }
                 setTimeout(() => {
-                    (window.SiteRolar || ((x) => x.scrollIntoView()))(alvo);
+                    (window.SiteRolar || ((x) => { document.documentElement.classList.add('mostrar-tudo'); x.scrollIntoView(); }))(alvo); // sem main.js: monta as seções antes de rolar
                     if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
                     if (telaPequena.matches) alvo.focus({ preventScroll: true });
                 }, 250);

@@ -6,7 +6,7 @@ require __DIR__ . '/includes/smtp.php';
 /** Volta para a seção de contato com um dos avisos fixos (nunca com texto vindo do visitante). */
 function voltar(string $status): never
 {
-    $validos = ['ok', 'erro', 'campos', 'limite', 'expirou'];
+    $validos = ['ok', 'salvo', 'erro', 'campos', 'limite', 'ocupado', 'expirou'];
     $status = in_array($status, $validos, true) ? $status : 'erro';
     header('Location: ./?contato=' . $status . '#contato', true, 303);
     exit;
@@ -45,10 +45,14 @@ if ($nome === '' || $contato === '' || $mensagem === '') {
     voltar('campos');
 }
 
-// No máximo 3 mensagens por pessoa (IP anonimizado) e 20 no total por hora: um ataque vindo
-// de muitos endereços não enche a caixa de e-mail nem empurra as mensagens reais para fora do painel.
-if (!permitir_tentativa(chave_anonima('contato'), 3, 3600) || !permitir_tentativa('contato:todos', 20, 3600)) {
+// No máximo 3 mensagens por pessoa (IP anonimizado) e 60 no total por hora: um ataque vindo
+// de muitos endereços não enche a caixa de e-mail nem empurra as mensagens reais para fora da lista.
+// O total é alto para um único atacante não conseguir travar o formulário de todo mundo; se travar, o aviso manda para o WhatsApp.
+if (!permitir_tentativa(chave_anonima('contato'), 3, 3600)) {
     voltar('limite');
+}
+if (!permitir_tentativa('contato:todos', 60, 3600)) {
+    voltar('ocupado');
 }
 
 $config = config();
@@ -56,6 +60,7 @@ $destino = (string) ($config['email_contato'] ?? '');
 $destinoValido = (bool) filter_var($destino, FILTER_VALIDATE_EMAIL);
 
 $enviado = false;
+$pendentes = [];
 if ($destinoValido) {
     $host = preg_replace('/^https?:\/\//', '', rtrim((string) ($config['dominio'] ?? ''), '/')) ?? '';
     $host = preg_replace('/[^a-z0-9.-]/i', '', $host) ?: 'site.local';
@@ -65,6 +70,13 @@ if ($destinoValido) {
         . ($ramo !== '' ? "Ramo do negócio: $ramo\n" : '')
         . ($temSite !== '' ? "Já tem site: $temSite\n" : '')
         . "\nMensagem:\n$mensagem\n\n--\nEnviado pelo site em " . date('d/m/Y H:i');
+    // Mensagens anteriores cujo e-mail falhou seguem junto deste, para nenhuma se perder
+    $pendentes = mensagens_sem_email();
+    foreach ($pendentes as $i => $p) {
+        $corpo .= ($i === 0 ? "\n\n==== Mensagens anteriores que não chegaram por e-mail ====" : '')
+            . "\n\n[" . ($p['data'] ?? '') . '] ' . ($p['nome'] ?? '') . ' · ' . ($p['contato'] ?? '')
+            . "\n" . ($p['mensagem'] ?? '');
+    }
     $cabecalhos = [
         'From: Site <noreply@' . $host . '>',
         'Content-Type: text/plain; charset=UTF-8',
@@ -87,8 +99,11 @@ if ($destinoValido) {
     }
 }
 
-// A mensagem é salva sempre, antes de qualquer resultado. Assim nada se perde,
-// e o painel mostra se o e-mail foi aceito pelo servidor.
+// A mensagem é salva sempre, antes de qualquer resultado. Assim nada se perde:
+// se o e-mail falhou, ela fica marcada e segue junto do próximo e-mail que der certo.
+if ($enviado && !empty($pendentes)) {
+    marcar_email_enviado(array_column($pendentes, 'id'));
+}
 $salvou = registrar_mensagem([
     'id'       => novo_id(),
     'data'     => date('d/m/Y H:i'),
@@ -101,4 +116,4 @@ $salvou = registrar_mensagem([
     'email'    => $enviado,
 ]);
 
-voltar(($enviado || $salvou) ? 'ok' : 'erro');
+voltar($enviado ? 'ok' : ($salvou ? 'salvo' : 'erro'));

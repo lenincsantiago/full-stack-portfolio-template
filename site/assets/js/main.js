@@ -7,6 +7,7 @@
     // Rola até uma seção. As camadas (.camada) ficam presas na tela (sticky) e informam a posição atual, não a do
     // documento: por isso a medida é feita com ela solta por um instante. Usado pelos links da página e pelo terminal.
     const rolarAte = (el) => {
+        raiz.classList.add('mostrar-tudo'); // monta as seções que o CSS deixa para depois, senão a posição sai errada
         if (!el.classList.contains('camada')) { el.scrollIntoView({ behavior: semMovimento || raiz.classList.contains('animacoes-pausadas') ? 'auto' : 'smooth', block: 'start' }); return; }
         // Mede sem o "preso no topo" e sem o encolhimento da animação (GSAP), senão o título fica cortado
         const antes = el.style.position;

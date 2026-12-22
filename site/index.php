@@ -35,9 +35,11 @@ if ($faq) {
 $status = get_txt('contato', 10);
 $msgContato = [
     'ok'      => ['sucesso', t('aviso_ok')],
+    'salvo'   => ['sucesso', t('aviso_salvo')],
     'erro'    => ['falha', t('aviso_erro')],
     'campos'  => ['falha', t('aviso_campos')],
     'limite'  => ['falha', t('aviso_limite')],
+    'ocupado' => ['falha', t('aviso_ocupado')],
     'expirou' => ['falha', t('aviso_expirou')],
 ];
 $aviso = $msgContato[$status] ?? null;

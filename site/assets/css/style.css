@@ -1737,3 +1737,11 @@ html:has(.visor[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .chat-atalho:active, .chat-fechar:active { transform: translate(3px, 3px); }
 .visor button[aria-disabled="true"] { box-shadow: none; }
 @media (hover: none) { .chat-atalho:hover:not(:active), .chat-fechar:hover:not(:active) { transform: none; box-shadow: 3px 3px 0 rgba(243, 241, 234, .55); } }
+
+/* Velocidade no celular: o navegador só monta as seções de baixo quando elas chegam perto da tela.
+   Antes de rolar até uma seção (menu, links, assistente) o JS liga .mostrar-tudo para a medida sair certa;
+   quem chega com #seção no endereço já entra com tudo montado (:target). */
+html:not(.mostrar-tudo):not(:has(:target)) :is(#projetos, #depoimentos, #processo, #servicos, #contratar, #sobre, #faq, #contato) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+}

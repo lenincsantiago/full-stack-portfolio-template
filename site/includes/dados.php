@@ -559,6 +559,33 @@ function registrar_mensagem(array $mensagem): bool
     return $gravou;
 }
 
+/** Mensagens gravadas cujo e-mail falhou (no máximo 10, as mais antigas primeiro): vão junto no próximo e-mail que der certo. */
+function mensagens_sem_email(): array
+{
+    $lista = json_decode((string) @file_get_contents(ARQ_MENSAGENS), true);
+    if (!is_array($lista)) {
+        return [];
+    }
+    $pendentes = array_filter($lista, fn($m) => is_array($m) && ($m['email'] ?? null) === false && isset($m['id']));
+    return array_slice(array_reverse(array_values($pendentes)), 0, 10);
+}
+
+/** Marca as mensagens como entregues por e-mail (depois que seguiram junto de um envio que deu certo). */
+function marcar_email_enviado(array $ids): void
+{
+    if (!$ids) {
+        return;
+    }
+    alterar_json(ARQ_MENSAGENS, function (array &$lista) use ($ids): void {
+        foreach ($lista as &$m) {
+            if (is_array($m) && in_array($m['id'] ?? null, $ids, true)) {
+                $m['email'] = true;
+                $m['reenvio'] = date('d/m/Y H:i');
+            }
+        }
+    });
+}
+
 /** Mensagens com mais de 12 meses saem da lista (como diz a política de privacidade). */
 function filtrar_mensagens_recentes(array $lista): array
 {
