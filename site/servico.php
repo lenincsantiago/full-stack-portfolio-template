@@ -130,6 +130,19 @@ include __DIR__ . '/includes/cabecalho.php';
                 </div>
             </div>
             <?php endif; ?>
+            <?php // Perguntas frequentes do serviço (campo "faq" em data/site.json), no mesmo formato do FAQ da página inicial
+            $faqServico = array_values(array_filter((array) ($atual['faq'] ?? []), fn($f) => is_array($f) && trim((string) ($f['pergunta'] ?? '')) !== ''));
+            if ($faqServico): ?>
+            <h2><?= e(t('serv_faq')) ?></h2>
+            <div class="faq">
+                <?php foreach ($faqServico as $f): ?>
+                <details data-animar>
+                    <summary><?= e($f['pergunta']) ?></summary>
+                    <div class="faq-corpo" data-corpo><p><?= e($f['resposta'] ?? '') ?></p></div>
+                </details>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
             <?php // Os mesmos 4 passos da página inicial (painel); jogos e sistemas avisam que valor e prazo são caso a caso
             $passos = array_values(array_filter((array) ($site['processo'] ?? []), 'is_array'));
             if ($passos): ?>

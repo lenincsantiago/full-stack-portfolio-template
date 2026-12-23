@@ -113,7 +113,17 @@
             "para_quem": "Negócios que querem ser encontrados no Google e receber pedidos, agendamentos ou orçamentos pelo site.",
             "incluso": "Estrutura pensada para o contato (início, serviços, diferenciais e formas de falar com você)\nTextos claros, focados no que o cliente quer resolver\nBotões de WhatsApp e e-mail em destaque\nFormulário de contato para pedidos de orçamento\nVersão feita primeiro para o celular",
             "resultado": "O cliente vê o que você faz logo na primeira tela e chama com um toque.",
-            "seo": "Criação de sites e landing pages para empresas e profissionais: o que você faz, onde atende e o botão do WhatsApp. Orçamento sem compromisso."
+            "seo": "Criação de sites e landing pages para empresas e profissionais: o que você faz, onde atende e o botão do WhatsApp. Orçamento sem compromisso.",
+            "faq": [
+                {
+                    "pergunta": "Preciso ter textos e fotos prontos?",
+                    "resposta": "Não. A gente escreve os textos junto, e as fotos podem ser tiradas com o celular."
+                },
+                {
+                    "pergunta": "O domínio fica no meu nome?",
+                    "resposta": "Sim. O domínio é sempre registrado no nome do cliente."
+                }
+            ]
         },
         {
             "id": "s2",
@@ -124,7 +134,17 @@
             "para_quem": "Clínicas, oficinas, salões e prestadores de serviço que recebem muitos pedidos de orçamento.",
             "incluso": "Formulário de orçamento com nome, contato e mensagem\nMensagens enviadas direto para o seu e-mail\nBotão de WhatsApp com mensagem pronta para o cliente\nProteção contra spam no formulário",
             "resultado": "Pedidos chegam organizados, e você gasta menos tempo respondendo às mesmas perguntas.",
-            "seo": "Formulário de orçamento no seu site: os pedidos chegam organizados no seu e-mail, com proteção contra spam e botão de WhatsApp com mensagem pronta."
+            "seo": "Formulário de orçamento no seu site: os pedidos chegam organizados no seu e-mail, com proteção contra spam e botão de WhatsApp com mensagem pronta.",
+            "faq": [
+                {
+                    "pergunta": "Para onde vão as mensagens?",
+                    "resposta": "Direto para o seu e-mail."
+                },
+                {
+                    "pergunta": "E o spam?",
+                    "resposta": "O formulário tem proteção contra robôs e limite de envios por pessoa."
+                }
+            ]
         },
         {
             "id": "s3",
@@ -135,7 +155,17 @@
             "para_quem": "Qualquer negócio que quer atender bem os clientes no celular, no dia a dia.",
             "incluso": "Telas organizadas para o polegar\nTextos legíveis sem precisar dar zoom\nCarregamento leve, mesmo com internet móvel\nConferência em celulares e tablets antes da publicação",
             "resultado": "Quem chega pelo Google ou por um link no WhatsApp navega sem travar.",
-            "seo": "Site pensado primeiro para o celular: leitura sem zoom, botões ao alcance do polegar e carregamento leve até na internet móvel."
+            "seo": "Site pensado primeiro para o celular: leitura sem zoom, botões ao alcance do polegar e carregamento leve até na internet móvel.",
+            "faq": [
+                {
+                    "pergunta": "Funciona em qualquer celular?",
+                    "resposta": "Sim. O site é feito primeiro para o celular e depois adaptado para tablet e computador."
+                },
+                {
+                    "pergunta": "Precisa dar zoom para ler?",
+                    "resposta": "Não. Textos e botões têm o tamanho certo para o polegar."
+                }
+            ]
         },
         {
             "id": "s4",
@@ -146,7 +176,17 @@
             "para_quem": "Quem ainda não tem domínio ou não sabe como configurar a publicação.",
             "incluso": "Registro e configuração do domínio (ex.: seunegocio.com.br), com renovação anual incluída na manutenção\nHospedagem com servidores no Brasil\nCertificado SSL (conexão segura, com cadeado)\nPublicação e conferência final",
             "resultado": "Um endereço próprio e confiável para divulgar no cartão, no Instagram e no Google.",
-            "seo": "Registro de domínio, hospedagem com servidores no Brasil e certificado SSL. Eu coloco o site no ar e você não precisa entender a parte técnica."
+            "seo": "Registro de domínio, hospedagem com servidores no Brasil e certificado SSL. Eu coloco o site no ar e você não precisa entender a parte técnica.",
+            "faq": [
+                {
+                    "pergunta": "De quem é o domínio?",
+                    "resposta": "Sempre do cliente, registrado no nome dele."
+                },
+                {
+                    "pergunta": "O site tem conexão segura?",
+                    "resposta": "Sim, com HTTPS (o cadeado no navegador)."
+                }
+            ]
         },
         {
             "id": "s5",
@@ -157,7 +197,17 @@
             "para_quem": "Negócios que mudam preços, horários, equipe ou promoções com frequência.",
             "incluso": "Backup semanal do site, com as cópias das últimas 4 semanas\nAtualização de textos, fotos, preços, horários e contatos (até 2 horas por mês ou 3 pedidos simples; o que não usar não acumula)\nSuporte técnico de segunda a sexta, das 8h às 18h, com resposta em até 48 horas úteis\nHospedagem com servidores no Brasil e renovação anual do domínio",
             "resultado": "Preço, horário e telefone em dia, para o cliente não desistir por informação velha.",
-            "seo": "Manutenção de site com backup semanal, suporte de segunda a sexta e atualização de textos, fotos, preços e horários dentro do limite do plano."
+            "seo": "Manutenção de site com backup semanal, suporte de segunda a sexta e atualização de textos, fotos, preços e horários dentro do limite do plano.",
+            "faq": [
+                {
+                    "pergunta": "O que está incluído?",
+                    "resposta": "Atualizações de textos e fotos, backup e suporte, dentro do limite combinado."
+                },
+                {
+                    "pergunta": "Posso cancelar?",
+                    "resposta": "Sim, nas condições do contrato."
+                }
+            ]
         },
         {
             "id": "s7",
@@ -168,7 +218,17 @@
             "para_quem": "Negócios que controlam clientes, pedidos ou agenda em planilha ou no papel e querem tudo num lugar só.",
             "incluso": "Conversa para entender a rotina que o sistema vai organizar\nPainel com acesso por senha, no computador e no celular\nCadastros, filtros e relatórios do jeito que você usa\nTreinamento rápido para você e sua equipe",
             "resultado": "Menos tempo procurando informação e menos clientes esquecidos, como o Sistema Exemplo foi pensado para fazer.",
-            "seo": "Sistemas sob medida para pequenas empresas: painéis, cadastros e automações para organizar clientes, pedidos e rotinas. Orçamento caso a caso."
+            "seo": "Sistemas sob medida para pequenas empresas: painéis, cadastros e automações para organizar clientes, pedidos e rotinas. Orçamento caso a caso.",
+            "faq": [
+                {
+                    "pergunta": "Funciona no celular?",
+                    "resposta": "Sim, no computador e no celular."
+                },
+                {
+                    "pergunta": "Como é o orçamento?",
+                    "resposta": "Depois de entender a rotina que o sistema vai organizar."
+                }
+            ]
         },
         {
             "id": "s6",
@@ -179,7 +239,17 @@
             "para_quem": "Empresas, escolas e eventos que querem um jogo para divulgar uma marca, ensinar um tema ou engajar o público.",
             "incluso": "Ideia e regras do jogo combinadas com você\nGráficos 3D que rodam direto no navegador, sem instalar nada\nControles para teclado, mouse e toque\nTestes em computador e celular antes da entrega\nPublicação num endereço próprio",
             "resultado": "Um jogo que as pessoas abrem com um link e jogam na hora, como o Jogo Exemplo.",
-            "seo": "Desenvolvimento de jogos 3D para navegador e computador: jogos para marcas, escolas e eventos, do protótipo à publicação. Orçamento caso a caso."
+            "seo": "Desenvolvimento de jogos 3D para navegador e computador: jogos para marcas, escolas e eventos, do protótipo à publicação. Orçamento caso a caso.",
+            "faq": [
+                {
+                    "pergunta": "Precisa instalar alguma coisa?",
+                    "resposta": "Não. O jogo abre por um link, no navegador."
+                },
+                {
+                    "pergunta": "Roda no celular?",
+                    "resposta": "Sim, com controles por toque."
+                }
+            ]
         }
     ],
     "processo": [

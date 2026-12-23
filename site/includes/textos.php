@@ -168,6 +168,7 @@ function catalogo_textos(): array
             'serv_orcamento'  => ['Botão de orçamento', 'linha', 'Pedir orçamento'],
             'serv_contato'    => ['Botão de formulário', 'linha', 'Enviar mensagem'],
             'serv_prova'      => ['Título do projeto de exemplo na página do serviço', 'linha', 'Um projeto de verdade'],
+            'serv_faq'        => ['Título das perguntas frequentes da página de serviço', 'linha', 'Perguntas frequentes'],
             'serv_caso_a_caso' => ['Aviso nos passos das páginas de sistemas e jogos', 'linha', 'Valor, prazo e condições são combinados caso a caso, no orçamento.'],
             'serv_em_desenvolvimento' => ['Página de sistemas: aviso ao lado do Sistema Exemplo', 'linha', 'em desenvolvimento'],
             'serv_outros'     => ['Título: outros serviços', 'linha', 'Outros serviços'],
