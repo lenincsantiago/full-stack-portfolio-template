@@ -19,7 +19,20 @@ $linkedin = validar_url($site['linkedin'] ?? '');
 $perfis = $linkedin !== null && $linkedin !== '#' ? [$linkedin] : [];
 $caminhoCanonico = $canonico ?? basename((string) ($_SERVER['SCRIPT_NAME'] ?? 'index.php'));
 $urlCanonica = $caminhoCanonico === 'index.php' ? $base : $base . preg_replace('/\.php$/', '', $caminhoCanonico);
-$urlImagem = $base . 'assets/img/og-image.png?v=' . (int) @filemtime(RAIZ . '/assets/img/og-image.png'); // o número muda quando a imagem muda: WhatsApp e LinkedIn buscam a nova
+// Imagem de compartilhamento: cada página tem a sua em assets/img/og/ (gerada por ferramentas/gerar-imagens.php);
+// sem ela, vale a geral. O número muda quando a imagem muda: WhatsApp e LinkedIn buscam a nova
+$partesCaminho = explode('/', trim((string) $caminhoCanonico, '/'));
+$chaveImagem = match (true) {
+    !$indexar => '', // páginas fora do Google (404): imagem geral
+    $caminhoCanonico === 'index.php' => 'inicio',
+    $partesCaminho[0] === 'projetos' && count($partesCaminho) > 1 => 'projeto-' . end($partesCaminho),
+    $partesCaminho[0] === 'servicos' && count($partesCaminho) > 1 => end($partesCaminho),
+    default => '',
+};
+$arquivoImagem = $chaveImagem !== '' && preg_match('/^[a-z0-9-]+$/', $chaveImagem) && is_file(RAIZ . '/assets/img/og/' . $chaveImagem . '.png')
+    ? 'assets/img/og/' . $chaveImagem . '.png' : 'assets/img/og-image.png';
+$urlImagem = $base . $arquivoImagem . '?v=' . (int) @filemtime(RAIZ . '/' . $arquivoImagem);
+$altImagem = $arquivoImagem === 'assets/img/og-image.png' ? ($site['nome'] ?? '') . ', ' . mb_strtolower($site['cargo'] ?? '') : preg_replace('/\s*\|[^|]*$/', '', (string) $titulo);
 $verificacaoGoogle = (string) (config()['google_verificacao'] ?? '');
 
 // Dados estruturados: o negócio aparece em todas as páginas; cada página acrescenta os seus nós
@@ -133,13 +146,13 @@ $jsonld = $indexar
     <meta property="og:image" content="<?= e($urlImagem) ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="<?= e(($site['nome'] ?? '') . ', ' . mb_strtolower($site['cargo'] ?? '')) ?>">
+    <meta property="og:image:alt" content="<?= e($altImagem) ?>">
     <meta property="og:locale" content="pt_BR">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?= e($titulo) ?>">
     <meta name="twitter:description" content="<?= e($descricao) ?>">
     <meta name="twitter:image" content="<?= e($urlImagem) ?>">
-    <meta name="twitter:image:alt" content="<?= e(($site['nome'] ?? '') . ', ' . mb_strtolower($site['cargo'] ?? '')) ?>">
+    <meta name="twitter:image:alt" content="<?= e($altImagem) ?>">
 
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
